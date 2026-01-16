@@ -75,6 +75,8 @@ function updateTimer() {
 }
 
 function startRecording() {
+    const width = $('#audio-record-button').innerWidth();
+    $('#audio-record-button').css('min-width', width);
     $('#audio-record-button').addClass('rec-active');
     $('#audio-record-button span').html('00:00');
     timer = setInterval(updateTimer, 1000);
@@ -109,7 +111,9 @@ function stopRecording() {
     clearInterval(timer);
     min = 0;
     sec = 0;
-    $('#audio-record-button span').html('Record');
+    const translate = typeof t === 'function' ? t('plugin.record') : 'Record';
+    $('#audio-record-button span').html(translate);
+    $('#audio-record-button').css('min-width', 64);
 
     if (aRecSocket) {
         aRecSocket.close();
@@ -137,7 +141,8 @@ function createButton(buttonId) {
         const observer = new MutationObserver((mutationsList, observer) => {
             if (typeof addIconToPluginPanel === 'function') {
                 observer.disconnect();
-                addIconToPluginPanel(buttonId, 'Record', 'solid', 'circle', 'Start audio recording');
+                const translate = typeof t === 'function' ? t('plugin.record') : 'Record';
+                addIconToPluginPanel(buttonId, translate, 'solid', 'circle', 'Start audio recording');
                 functionFound = true;
 
                 const buttonObserver = new MutationObserver(() => {
