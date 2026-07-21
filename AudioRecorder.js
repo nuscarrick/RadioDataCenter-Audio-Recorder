@@ -1,8 +1,8 @@
 // Plugin configuration, this is used in the administration when plugins are loaded
 var pluginConfig = {
     name: 'Audio recorder',
-    version: '2.2',
-    author: 'mrwish7',
+    version: '1.0',
+    author: 'RadioDataCenter',
     frontEndPath: 'AudioRec/recorder.js'
 }
 
