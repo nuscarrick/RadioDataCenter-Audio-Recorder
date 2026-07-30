@@ -127,7 +127,8 @@ function stopRecording() {
         link.download = aRecFileName;
         document.body.appendChild(link);
         link.click();
-        sendToast('success', 'Audio recording complete', aRecFileName.length > 28 ? aRecFileName.slice(0, 16) + '...' + aRecFileName.slice(-12) : aRecFileName, false, false);
+        const completeText = typeof t === 'function' ? t('plugin.audioRecordingComplete') : 'Audio recording complete';
+        sendToast('success', completeText, aRecFileName.length > 28 ? aRecFileName.slice(0, 16) + '...' + aRecFileName.slice(-12) : aRecFileName, false, false);
         document.body.removeChild(link);
         aRecData = [];
     }
@@ -142,7 +143,8 @@ function createButton(buttonId) {
             if (typeof addIconToPluginPanel === 'function') {
                 observer.disconnect();
                 const translate = typeof t === 'function' ? t('plugin.record') : 'Record';
-                addIconToPluginPanel(buttonId, translate, 'solid', 'circle', 'Start audio recording');
+                const tooltip = typeof t === 'function' ? t('plugin.startAudioRecording') : 'Start audio recording';
+                addIconToPluginPanel(buttonId, translate, 'solid', 'circle', tooltip);
                 functionFound = true;
 
                 const buttonObserver = new MutationObserver(() => {
