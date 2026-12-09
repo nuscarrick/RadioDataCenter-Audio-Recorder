@@ -23,12 +23,13 @@
 // Default max recording time in seconds (default 600 = 10 mins).
 const REC_BUTTON_TIMEOUT = 600;
 
-// Build audio websocket address
-let protocol = 'ws://';
-if (window.location.protocol == 'https:') {
-    protocol = 'wss://';
-}
-const aRecWS = protocol + window.location.host + window.location.pathname + 'audio';
+// Build audio websocket address, relative to the page like the tuner's own sockets: on the phone app
+// view (/app) pathname + 'audio' gave /appaudio, which the server does not serve, so nothing was recorded.
+const aRecUrl = new URL('audio', window.location.href);
+aRecUrl.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+aRecUrl.search = '';
+aRecUrl.hash = '';
+const aRecWS = aRecUrl.href;
 // Set-up required variables
 let aRecSocket;
 let aRecData = [];
