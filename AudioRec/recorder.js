@@ -120,16 +120,30 @@ function stopRecording() {
 
         // Create a Blob from the collected data
         const blob = new Blob(aRecData, { type: 'application/octet-stream' });
-
-        // Create a link element
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = aRecFileName;
-        document.body.appendChild(link);
-        link.click();
         const completeText = typeof t === 'function' ? t('plugin.audioRecordingComplete') : 'Audio recording complete';
-        sendToast('success', completeText, aRecFileName.length > 28 ? aRecFileName.slice(0, 16) + '...' + aRecFileName.slice(-12) : aRecFileName, false, false);
-        document.body.removeChild(link);
+        const shortName = aRecFileName.length > 28 ? aRecFileName.slice(0, 16) + '...' + aRecFileName.slice(-12) : aRecFileName;
+
+        if (window.fmscanAppView && window.fmscanApp) {
+            // Phone app (/app): a WebView cannot download a blob link, so the app gets the file and saves / shares it.
+            const fileName = aRecFileName;
+            const mimeType = /\.mp3$/i.test(fileName) ? 'audio/mpeg' : 'application/octet-stream';
+            const reader = new FileReader();
+            reader.onload = () => {
+                const data = String(reader.result).split(',')[1] || '';
+                window.fmscanApp.post('recording', { fileName, mimeType, data });
+                sendToast('success', completeText, shortName, false, false);
+            };
+            reader.readAsDataURL(blob);
+        } else {
+            // Create a link element
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = aRecFileName;
+            document.body.appendChild(link);
+            link.click();
+            sendToast('success', completeText, shortName, false, false);
+            document.body.removeChild(link);
+        }
         aRecData = [];
     }
 }

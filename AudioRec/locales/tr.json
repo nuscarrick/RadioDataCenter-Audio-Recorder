@@ -1,0 +1,7 @@
+{
+  "plugin": {
+    "record": "Ses Kaydı Başlat",
+    "startAudioRecording": "Ses kaydını başlat",
+    "audioRecordingComplete": "Ses kaydı tamamlandı"
+  }
+}

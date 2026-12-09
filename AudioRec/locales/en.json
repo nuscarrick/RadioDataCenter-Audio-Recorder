@@ -1,0 +1,7 @@
+{
+  "plugin": {
+    "record": "Record",
+    "startAudioRecording": "Start audio recording",
+    "audioRecordingComplete": "Audio recording complete"
+  }
+}
